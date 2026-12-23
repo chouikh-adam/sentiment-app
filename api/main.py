@@ -4,12 +4,14 @@ Lancer : uvicorn api.main:app --reload
 Doc    : http://localhost:8000/docs
 """
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.model import load_model
+from api.rag_router import router as rag_router
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -22,6 +24,17 @@ async def lifespan(app: FastAPI):
     logger.info("Démarrage de l'API...")
     app.state.classifier = load_model()
     logger.info("Modèle chargé avec succès : %s", app.state.classifier.model_name)
+    # TP7 : pipeline RAG créé une seule fois au démarrage. Il reste facultatif :
+    # sans les bibliothèques du RAG (image Docker du TP6, tests), l'API sentiment marche toujours.
+    app.state.rag = None
+    if os.getenv("RAG_ACTIVE", "1") != "0":
+        try:
+            from rag.generate import RagPipeline
+
+            app.state.rag = RagPipeline()
+            logger.info("Pipeline RAG prêt")
+        except Exception as exc:  # bibliothèques absentes, index ou modèle indisponible
+            logger.warning("RAG désactivé : %s", exc)
     yield
     logger.info("Arrêt de l'API")
 
@@ -32,6 +45,7 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+app.include_router(rag_router)
 
 # CORS : indispensable pour un frontend web (TP5). En production, lister les domaines autorisés.
 app.add_middleware(

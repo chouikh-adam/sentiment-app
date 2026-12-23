@@ -41,3 +41,14 @@ htmlcov/
 
 # TP5
 !data/avis_exemple.csv
+
+# TP7 : index vectoriel local (reconstruit par python -m rag.ingest)
+data/chroma/
+
+# TP7 : corpus et questions d'évaluation du RAG (versionnés)
+!data/corpus/
+!data/eval/
+
+installer_tp7.log
+verifier_tp6_tp7.log
+publier_tp7.log

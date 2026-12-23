@@ -29,6 +29,10 @@ include = ["sentiment_app*", "api*", "ui*"]
 [tool.ruff]
 target-version = "py311"
 line-length = 100
+# Fichiers fournis par les kits du professeur (TP6, TP7, tableau de bord) : laissés tels quels.
+extend-exclude = ["rag", "llm", "dashboard", "ui/rag_app.py", "scripts/tester_rag_app.py",
+                  "scripts/smoke_test.py", "tests/test_tp6_conformite.py", "tests/test_rag.py",
+                  "appliquer_tp6.py", "verif_tp7.py"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "B"]
@@ -42,6 +46,11 @@ warn_unused_ignores = true
 [[tool.mypy.overrides]]
 module = ["joblib", "joblib.*", "sklearn", "sklearn.*", "pandas", "pandas.*", "uvicorn", "uvicorn.*", "httpx", "httpx.*", "streamlit", "streamlit.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["rag", "rag.*", "llm", "llm.*"]
+ignore_errors = true
+follow_imports = "skip"
 
 [tool.coverage.report]
 show_missing = true

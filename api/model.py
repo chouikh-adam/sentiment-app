@@ -3,10 +3,18 @@
 L'API n'entraîne rien et ne connaît pas scikit-learn : elle appelle la fonction
 predict() de src/predict.py, qui charge models/sentiment.joblib une seule fois.
 """
+import importlib
+import os
+from pathlib import Path
 from typing import Literal, TypedDict
 
 from sentiment_app.predict import charger_modele
 from sentiment_app.predict import predict as _predict
+
+# TP6 (T2) : chemin du modèle lu dans l'environnement, pour pouvoir le monter
+# depuis l'extérieur du conteneur (volume ./models:/models:ro).
+MODEL_PATH = Path(os.getenv("MODEL_PATH", "models/sentiment.joblib"))
+_module_predict = importlib.import_module("sentiment_app.predict")
 
 SEUIL_ABSTENTION = 0.60  # sous cette confiance, le modèle préfère s'abstenir (TP4, étape C)
 
@@ -27,6 +35,9 @@ class SentimentClassifier:
     model_name = "tfidf-logreg (TP2, models/sentiment.joblib)"
 
     def __init__(self) -> None:
+        if MODEL_PATH.exists() or "MODEL_PATH" in os.environ:
+            setattr(_module_predict, "MODELE", MODEL_PATH)  # noqa: B010
+            charger_modele.cache_clear()
         pipeline = charger_modele()  # échoue immédiatement si le joblib manque
         classes = set(pipeline.classes_)
         if not classes <= ETIQUETTES.keys():
