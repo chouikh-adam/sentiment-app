@@ -1,0 +1,5 @@
+local_outputs/
+journal.txt
+pipeline.yaml
+__pycache__/
+publier.log
