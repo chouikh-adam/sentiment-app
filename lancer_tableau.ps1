@@ -69,7 +69,7 @@ if ($occupe) {
 # ---------------------------------------------------------------------
 $commandeTableau = "Set-Location '$racine'; . '$activation'; " +
     "`$env:SENTIMENT_API_URL = 'http://localhost:$PortApi'; `$env:RAG_API_URL = 'http://localhost:$PortApi'; " +
-    "python -m streamlit run dashboard\app.py --server.port $PortTableau"
+    "python -m streamlit run dashboard\app.py --server.port $PortTableau --server.headless true"
 Start-Process powershell -ArgumentList '-NoExit', '-Command', $commandeTableau
 Ok "Tableau de bord : http://localhost:$PortTableau (le navigateur s'ouvre seul)."
 Write-Host "Pour tout arrêter : Ctrl+C dans chacune des deux fenêtres."

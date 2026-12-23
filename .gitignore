@@ -52,3 +52,4 @@ data/chroma/
 installer_tp7.log
 verifier_tp6_tp7.log
 publier_tp7.log
+lancer_mlflow.log

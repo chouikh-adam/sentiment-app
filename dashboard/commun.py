@@ -142,9 +142,13 @@ def predire(url: str, texte: str) -> dict:
     if r.status_code != 200:
         raise ErreurService(f"Erreur de l'API ({r.status_code})")
     corps = r.json()
+    # Notre API (TP3) renvoie « score » et POSITIVE/NEGATIVE/INDETERMINE :
+    # on ramène ces champs au format attendu par le tableau de bord.
+    noms = {"POSITIVE": "positif", "NEGATIVE": "negatif", "INDETERMINE": "indetermine"}
+    label = str(corps.get("label", "?"))
     return {
-        "label": corps.get("label", "?"),
-        "confidence": float(corps.get("confidence", 0.0)),
+        "label": noms.get(label.upper(), label.lower()),
+        "confidence": float(corps.get("confidence", corps.get("score", 0.0))),
         "latence_ms": round((time.perf_counter() - debut) * 1000),
     }
 

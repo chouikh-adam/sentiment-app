@@ -9,9 +9,11 @@ Lancement, depuis la racine du dépôt, l'API tournant dans un autre terminal :
 
 import streamlit as st
 
+import style
 from commun import URL_MLFLOW_DEFAUT, URL_OLLAMA_DEFAUT, URL_RAG_DEFAUT, URL_SENTIMENT_DEFAUT
 
 st.set_page_config(page_title="Tableau de bord sentiment-app", page_icon="📊", layout="wide")
+style.appliquer()
 
 pages = [
     st.Page("vues/accueil.py", title="Accueil", icon=":material/dashboard:", default=True),
